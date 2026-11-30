@@ -18,7 +18,11 @@ export default {async fetch(request,env){
     return new Response(null,{status:204,headers});
   }
   const ready=env.FREE_PLAN_CONFIRMED==="yes" && typeof env.JARVIS_ACCESS_TOKEN==="string" && env.JARVIS_ACCESS_TOKEN.length>=16 && !!env.AI;
-  if(request.method==="GET" && url.pathname==="/api/health")return json({provider:PROVIDER,ready,model:MODEL,paidFallback:false},ready?200:503);
+  if(request.method==="GET" && url.pathname==="/api/health"){
+    // Report only configuration status; never expose secret values or lengths.
+    const checks={freePlanConfirmation:env.FREE_PLAN_CONFIRMED==="yes",accessTokenConfigured:typeof env.JARVIS_ACCESS_TOKEN==="string" && env.JARVIS_ACCESS_TOKEN.length>=16,aiBinding:!!env.AI};
+    return json({provider:PROVIDER,ready,model:MODEL,paidFallback:false,checks},ready?200:503);
+  }
   if(url.pathname!=="/api/chat")return json({error:"Not found"},404);
   if(request.method!=="POST")return json({error:"Method not allowed"},405);
   if(origin!==ORIGIN)return json({error:"Origin not allowed"},403);
