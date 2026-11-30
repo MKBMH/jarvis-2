@@ -42,3 +42,5 @@ export default {async fetch(request,env){
     return json({error:"Workers AI unavailable; no paid fallback"},502);
   }
 }};
+
+// Initial Git-connected deployment: 2026-11-30.
