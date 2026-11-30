@@ -7,9 +7,11 @@
   "ai": {
     "binding": "AI"
   },
-  "secrets": {
-    "required": [
-      "JARVIS_ACCESS_TOKEN"
-    ]
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    }
   }
 }
